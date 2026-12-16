@@ -34,10 +34,24 @@ function save(){try{localStorage.setItem(key,JSON.stringify({qty,boxes}))}catch{
 
 // Solo eventos de la tienda, nunca los datos de entrega.
 window.dataLayer=window.dataLayer||[]
+// Activar solo con la propiedad de Sbagliato y el consentimiento correspondiente.
+const measurementId=''
+if (/^G-[A-Z0-9]+$/.test(measurementId)) {
+ const tag=document.createElement('script')
+ tag.src='https://www.googletagmanager.com/gtag/js?id='+measurementId
+ tag.async=true
+ window.gtag=function(){window.dataLayer.push(arguments)}
+ window.gtag('js',new Date())
+ window.gtag('config',measurementId,{allow_google_signals:false})
+ document.head.append(tag)
+}
 function track(event,params={}){
+ if(window.gtag){window.gtag('event',event,params);return}
  window.dataLayer.push({event,...params})
 }
-track('store_visit',{source:new URLSearchParams(location.search).get('utm_source')?.slice(0,40)||(/instagram/i.test(document.referrer)?'instagram':'direct_or_other')})
+const fromInstagram=/instagram/i.test(document.referrer)||/^(ig|instagram)$/i.test(new URLSearchParams(location.search).get('utm_source'))
+track('store_visit',{source:fromInstagram?'instagram':'direct_or_other'})
+document.querySelector('video').addEventListener('play',()=>track('play_oven_video'),{once:true})
 function label(i){return (i<3?'Promo '+(i+1)+' · ':'')+products[i].name}
 function valueOfBox(group){
  if(!complete(group))return 0
@@ -218,13 +232,16 @@ document.addEventListener('click',e=>{
  if('photo' in d){
   const p=products[d.photo]
   track('view_item',{item_name:label(p.id)})
-  show(label(p.id),'<img src="'+p.img+'" alt="'+p.name+'"><p>'+p.desc+'</p><button class="pill full" id="add">Sumar al pedido · '+money(p.price)+'</button>')
-  $('add').onclick=()=>{modal.close();change(p.id,1);if(p.id===2)choose()}
+  show(label(p.id),'<img src="'+p.img+'" alt="'+p.name+'"><p>'+p.desc+'</p><button class="pill full" id="add">'+(p.id===2?"Sumar una promo":"Sumar al pedido")+" · "+money(p.price)+'</button>')
+  $('add').onclick=()=>{modal.close();change(p.id,1);if(p.id===2)document.getElementById('promos').scrollIntoView()}
  }
 })
 $('choose').onclick=()=>choose()
 $('close').onclick=()=>modal.close()
-modal.onclick=e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()}
+modal.onclick=e=>{
+ const r=modal.getBoundingClientRect()
+ if(e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))modal.close()
+}
 document.querySelector('a[href="#envios"]').onclick=()=>$('envios').open=true
 const tabs=[...document.querySelectorAll('.tabs a')]
 function highlight(){
