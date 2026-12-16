@@ -21,7 +21,7 @@ const sum=a=>a.reduce((t,n)=>t+n,0)
 const $=id=>document.getElementById(id)
 const key='sbagliato:prueba:1'
 let qty=products.map(()=>0),boxes=[]
-const checkout={name:'',mode:'Retiro',address:'',payment:'A coordinar por WhatsApp',notes:''}
+const checkout={name:'',mode:'Retiro',address:'',payment:'',notes:''}
 const complete=box=>box.length===4&&box.every(f=>flavors.includes(f))
 try{
  const saved=JSON.parse(localStorage.getItem(key))
@@ -182,7 +182,7 @@ function cart(){
  '<label>Nombre<input name="name" autocomplete="given-name" maxlength="70" required pattern=".*\\S.*"></label>'+
  '<label>Entrega<select name="mode"><option>Retiro</option><option>Envío</option></select></label>'+
  '<p id="delivery"></p><label id="address">Dirección y barrio<input name="address" maxlength="170" autocomplete="street-address" pattern=".*\\S.*"></label>'+
- '<label>Preferencia de pago (a confirmar)<select name="payment"><option>A coordinar por WhatsApp</option><option>Efectivo (consultar)</option><option>Transferencia (consultar)</option></select></label>'+
+ '<label>Medio de pago<select name="payment" required><option value="" disabled>Elegí cómo pagar</option><option>Efectivo</option><option>Transferencia</option></select></label>'+
  '<label>Comentarios<textarea name="notes" rows="2" maxlength="400" placeholder="Horario, piso o aclaraciones"></textarea></label>'+
  '<button class="pill full">Enviar pedido por WhatsApp ↗</button></form><small>El pedido se confirma al coordinar con Sbagliato. El total incluye solo las pizzas.</small>')
  const form=$('checkout')
