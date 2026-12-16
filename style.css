@@ -767,3 +767,12 @@ input[type="number"]::-webkit-outer-spin-button {
 .promo-row span, .promo-row strong { width: 100%; }
 .promo-row span { font-weight: normal; line-height: 1.45; }
 .cart-modal-content > * { flex-shrink: 0; }
+
+#choose-flavors[hidden], #previous-promo[hidden] { display: none; }
+#choose-flavors { margin-top: 8px; }
+#promo-count { font-size: 14px; margin: 8px 0 0; }
+#promo-count:empty { display: none; }
+#flavor-dialog #previous-promo { margin-bottom: 6px; }
+#flavor-dialog #cancel-flavors { background: transparent; }
+#flavor-title { font-size: 23px; }
+#flavor-dialog { max-height: 90dvh; overflow-y: auto; }
