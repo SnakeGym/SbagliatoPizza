@@ -728,3 +728,42 @@ input[type="number"]::-webkit-outer-spin-button {
 #address-section {
     margin-top: 10px;
 }
+
+
+#flavor-dialog {
+    color: #292421;
+    border: 0;
+    border-radius: 16px;
+    width: min(380px, 92vw);
+    box-sizing: border-box;
+    padding: 24px;
+    text-align: left;
+}
+#flavor-dialog::backdrop { background: rgb(0 0 0 / 60%); }
+#flavor-title { margin: 0; color: #c82119; }
+#flavor-fields label { display: block; font-weight: bold; font-size: 14px; }
+#flavor-fields select {
+    width: 100%;
+    margin: 5px 0 14px;
+    padding: 11px 8px;
+    border: 1px solid #aaa;
+    border-radius: 8px;
+    background: white;
+    color: #292421;
+    font-size: 16px;
+}
+#flavor-dialog button, .promo-row button {
+    cursor: pointer;
+    padding: 12px;
+    background: #f6efeb;
+    color: #70211c;
+    border: 0;
+    border-radius: 8px;
+    font: bold 16px Arial, sans-serif;
+}
+#flavor-dialog button { width: 100%; }
+#flavor-dialog #save-flavors { background: #c82119; color: white; margin-bottom: 6px; }
+#cart-items .promo-row { flex-wrap: wrap; gap: 8px; padding: 14px 0; text-align: left; }
+.promo-row span, .promo-row strong { width: 100%; }
+.promo-row span { font-weight: normal; line-height: 1.45; }
+.cart-modal-content > * { flex-shrink: 0; }
