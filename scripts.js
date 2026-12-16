@@ -41,6 +41,7 @@ function updateQuantity(button, change) {
 }
 
 function openCart() {
+    if (hasPendingPromos()) return editPromo(null, true);
     const modal = document.getElementById('cart-modal');
     const cartItems = document.getElementById('cart-items');
     const modalTotal = document.getElementById('cart-modal-total');
@@ -99,10 +100,14 @@ function closeCart() {
 }
 
 function updateCartSummary() {
-    if (chooseFlavors) {
-        const count = Object.values(cart).filter(item => item.flavors).length;
-        document.getElementById('promo-count').textContent = count ? (count === 1 ? '1 promo en tu pedido' : count + ' promos en tu pedido') : '';
-        chooseFlavors.textContent = count ? 'Agregar otra promo' : 'Elegir gustos';
+    if (promoQuantity) {
+        const count = promoKeys().length;
+        promoQuantity.value = count;
+        chooseFlavors.hidden = !count;
+        chooseFlavors.textContent = hasPendingPromos() ? 'Elegir ' + count * 4 + ' gustos' : 'Editar gustos';
+        document.getElementById('promo-count').textContent = count
+            ? count * 4 + ' pizzas · $' + (cart[promoKeys()[0]].price * count).toLocaleString('es-AR')
+            : '';
     }
     const cartTotal = document.getElementById('cart-total');
     let total = 0;
@@ -116,6 +121,7 @@ function updateCartSummary() {
 
 
 function sendOrderToWhatsApp() {
+    if (hasPendingPromos()) return editPromo(null, true);
     let name = document.getElementById("name").value.trim();
     let method = document.querySelector('input[name="method"]:checked').value;
     let comments = document.getElementById("comments").value.trim();
@@ -190,38 +196,88 @@ function toggleAddress() {
 // Cada promoción se guarda por separado para poder editar sus cuatro pizzas.
 const chooseFlavors = document.getElementById('choose-flavors');
 const flavorDialog = document.getElementById('flavor-dialog');
+const promoQuantity = document.getElementById('promo-quantity');
 let nextPromo = 1;
 
-function editPromo(key = null) {
+function promoKeys() {
+    return Object.keys(cart).filter(key => cart[key].flavors);
+}
+
+function hasPendingPromos() {
+    return promoKeys().some(key => cart[key].flavors.length !== 4);
+}
+
+function changePromoCount(delta) {
+    if (delta > 0) {
+        const card = chooseFlavors.closest('.menu-item');
+        const price = Number(card.querySelector('p strong').nextSibling.nodeValue.replace(/[^0-9]/g, ''));
+        cart['promo-' + nextPromo++] = { price, quantity: 1, flavors: [] };
+    } else {
+        const last = promoKeys().pop();
+        if (last) delete cart[last];
+    }
+    updateCartSummary();
+}
+
+function editPromo(key = null, showCart = false) {
+    const keys = key ? [key] : promoKeys();
+    if (!keys.length) return;
+    const draft = keys.map(id => cart[id].flavors.slice());
+    let page = Math.max(0, draft.findIndex(group => group.length !== 4));
     const fields = document.getElementById('flavor-fields');
+    const previous = document.getElementById('previous-promo');
+    const save = document.getElementById('save-flavors');
     const flavors = ['Muzzarella', ...Array.from(
         document.querySelectorAll('#menu .menu-container:not(:first-of-type) .menu-item h3'),
         title => title.textContent.trim()
     )];
-    fields.replaceChildren();
-    for (let i = 0; i < 4; i++) {
-        const label = document.createElement('label');
-        label.textContent = 'Pizza ' + (i + 1);
-        const select = document.createElement('select');
-        select.required = true;
-        select.add(new Option('Elegí un gusto', ''));
-        flavors.forEach(flavor => select.add(new Option(flavor, flavor)));
-        select.value = key ? cart[key].flavors[i] : '';
-        label.append(select);
-        fields.append(label);
+
+    function renderPage() {
+        document.getElementById('flavor-title').textContent = keys.length > 1
+            ? 'Promo 3 · ' + (page + 1) + ' de ' + keys.length : 'Armá tu Promo 3';
+        document.getElementById('flavor-info').textContent =
+            'Elegí 4 gustos. Podés repetirlos.';
+        fields.replaceChildren();
+        for (let i = 0; i < 4; i++) {
+            const label = document.createElement('label');
+            label.textContent = 'Pizza ' + (page * 4 + i + 1);
+            const select = document.createElement('select');
+            select.required = true;
+            select.add(new Option('Elegí un gusto', ''));
+            flavors.forEach(flavor => select.add(new Option(flavor, flavor)));
+            select.value = draft[page][i] || '';
+            label.append(select);
+            fields.append(label);
+        }
+        previous.hidden = page === 0;
+        save.textContent = page + 1 < keys.length ? 'Siguiente promo' : 'Guardar gustos';
+        flavorDialog.scrollTop = 0;
+        if (flavorDialog.open) fields.querySelector('select').focus();
     }
-    document.getElementById('save-flavors').textContent = key ? 'Guardar cambios' : 'Agregar al pedido';
+
+    const readPage = () => Array.from(fields.querySelectorAll('select'), el => el.value);
+    previous.onclick = () => {
+        if (!page) return;
+        draft[page] = readPage();
+        page--;
+        renderPage();
+    };
     document.getElementById('flavor-form').onsubmit = event => {
         event.preventDefault();
-        const selected = Array.from(fields.querySelectorAll('select'), field => field.value);
+        const selected = readPage();
         if (selected.length !== 4 || selected.some(value => !flavors.includes(value))) return;
-        const card = chooseFlavors.closest('.menu-item');
-        const price = Number(card.querySelector('p strong').nextSibling.nodeValue.replace(/[^0-9]/g, ''));
-        cart[key || 'promo-' + nextPromo++] = { price, quantity: 1, flavors: selected };
+        draft[page] = selected;
+        if (page + 1 < keys.length) {
+            page++;
+            renderPage();
+            return;
+        }
+        keys.forEach((id, i) => { cart[id].flavors = draft[i]; });
         flavorDialog.close();
         updateCartSummary();
-        if (key) openCart();
+        if (key || showCart) openCart();
     };
+    renderPage();
     flavorDialog.showModal();
 }
 
