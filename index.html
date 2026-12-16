@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sbagliato - Pizzería Online</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=promo3">
 </head>
 <body>
     <header>
@@ -64,13 +64,10 @@
                     <img src="images/logoprincipal.PNG" alt="Promo 3">
                     <div>
                         <h3>Promo 3</h3>
-                        <p>4 pizzas a elección. Indicá los gustos en comentarios.</p>
+                        <p>4 pizzas a elección. Podés repetir gustos.</p>
                         <p><strong>Precio:</strong> $44000</p>
-                        <div class="quantity-box">
-                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
-                            <input type="number" class="quantity-input" value="0" readonly>
-                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
-                        </div>
+                        <button class="order-button" id="choose-flavors" type="button" aria-haspopup="dialog">Elegir gustos</button>
+                        <p id="promo-count" role="status"></p>
                     </div>
                 </div>
             </div>
@@ -238,6 +235,16 @@
         </section>
     </main>
 
+    <dialog id="flavor-dialog" aria-labelledby="flavor-title">
+        <form id="flavor-form">
+            <h2 id="flavor-title">Armá tu Promo 3</h2>
+            <p>Elegí 4 pizzas. Podés repetir gustos.</p>
+            <div id="flavor-fields"></div>
+            <button type="submit" id="save-flavors">Agregar al pedido</button>
+            <button type="button" id="cancel-flavors">Cancelar</button>
+        </form>
+    </dialog>
+
     <div id="cart-summary">
         <button onclick="openCart()">
             <img src="images/carrito.svg" alt="Carrito" width="30" height="30">
@@ -325,8 +332,7 @@
         <p>&copy; 2025 Sbagliato. Todos los derechos reservados.</p>
     </footer>
 
-    <script src="scripts.js"></script>
+    <script src="scripts.js?v=promo3"></script>
 
 </body>
 </html>
-
