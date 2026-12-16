@@ -30,15 +30,14 @@
 
     <main>
         <section id="menu">
-            <h2>Menú</h2>
+            <h2>Promociones</h2>
             <div class="menu-container">
-
                 <div class="menu-item">
                     <img src="images/muzzarela.jpg" alt="Promo 1">
                     <div>
                         <h3>Promo 1</h3>
                         <p>4 Pizzas de muzzarella.</p>
-                        <p><strong>Precio:</strong> $28000</p>
+                        <p><strong>Precio:</strong> $30000</p>
                         <div class="quantity-box">
                             <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
                             <input type="number" class="quantity-input" value="0" readonly>
@@ -52,7 +51,7 @@
                     <div>
                         <h3>Promo 2</h3>
                         <p>2 Pizzas de Muzzarella y 2 de Fugazzeta</p>
-                        <p><strong>Precio:</strong> $32000</p>
+                        <p><strong>Precio:</strong> $35000</p>
                         <div class="quantity-box">
                             <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
                             <input type="number" class="quantity-input" value="0" readonly>
@@ -65,8 +64,8 @@
                     <img src="images/logoprincipal.PNG" alt="Promo 3">
                     <div>
                         <h3>Promo 3</h3>
-                        <p>4 Pizzas listas para el horno de gustos a eleccion</p>
-                        <p><strong>Precio:</strong> $40000</p>
+                        <p>4 pizzas a elección. Indicá los gustos en comentarios.</p>
+                        <p><strong>Precio:</strong> $44000</p>
                         <div class="quantity-box">
                             <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
                             <input type="number" class="quantity-input" value="0" readonly>
@@ -74,13 +73,16 @@
                         </div>
                     </div>
                 </div>
+            </div>
 
+            <h2>Pizzas clásicas</h2>
+            <div class="menu-container">
                 <div class="menu-item">
-                    <img src="images/pesto.jpeg" alt="Pizza Margherita - Pesto">
+                    <img src="images/pesto.jpeg" alt="Pesto y Parmesano">
                     <div>
-                        <h3>Pizza Margherita - Pesto</h3>
-                        <p>Salsa napolitana, mozzarella, pesto, y queso parmesano.</p>
-                        <p><strong>Precio:</strong> $9000</p>
+                        <h3>Pesto y Parmesano</h3>
+                        <p>Salsa napolitana, mozzarella, pesto y queso parmesano.</p>
+                        <p><strong>Precio:</strong> $10000</p>
                         <div class="quantity-box">
                             <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
                             <input type="number" class="quantity-input" value="0" readonly>
@@ -90,11 +92,28 @@
                 </div>
 
                 <div class="menu-item">
-                    <img src="images/Fugazzeta.jpg" alt="Pizza Fugazzeta">
+                    <img src="images/Fugazzeta.jpg" alt="Fugazzeta">
                     <div>
-                        <h3>Pizza Fugazzeta</h3>
-                        <p>Base de cebolla con oregano y mozzarella.</p>
-                        <p><strong>Precio:</strong> $9000</p>
+                        <h3>Fugazzeta</h3>
+                        <p>Base de cebolla con orégano y mozzarella.</p>
+                        <p><strong>Precio:</strong> $10000</p>
+                        <div class="quantity-box">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="0" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2>Pizzas especiales</h2>
+            <div class="menu-container">
+                <div class="menu-item">
+                    <img src="images/jamón y morrone.jpg" alt="Jamón y Morrones">
+                    <div>
+                        <h3>Jamón y morrones</h3>
+                        <p>Salsa napolitana, mozzarella, jamon y morrones.</p>
+                        <p><strong>Precio:</strong> $12000</p>
                         <div class="quantity-box">
                             <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
                             <input type="number" class="quantity-input" value="0" readonly>
@@ -104,11 +123,11 @@
                 </div>
 
                 <div class="menu-item">
-                    <img src="images/peperoni.jpg" alt="Cantimpalo">
+                    <img src="images/peperoni.jpg" alt="Pepperoni">
                     <div>
                         <h3>Pepperoni</h3>
                         <p>Salsa napolitana, mozzarella y pepperoni.</p>
-                        <p><strong>Precio:</strong> $11000</p>
+                        <p><strong>Precio:</strong> $12000</p>
                         <div class="quantity-box">
                             <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
                             <input type="number" class="quantity-input" value="0" readonly>
@@ -122,7 +141,7 @@
                     <div>
                         <h3>Champignones</h3>
                         <p>Salsa napolitana, mozzarella y champignones salteados.</p>
-                        <p><strong>Precio:</strong> $11000</p>
+                        <p><strong>Precio:</strong> $12000</p>
                         <div class="quantity-box">
                             <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
                             <input type="number" class="quantity-input" value="0" readonly>
@@ -132,11 +151,42 @@
                 </div>
 
                 <div class="menu-item">
-                    <img src="images/jamon y morrone.jpg" alt="Jamon y Morrones">
+                    <img src="images/Roque, pesto y Nuez.jpeg" alt="Roque y nuez">
                     <div>
-                        <h3>Jamon y morrones</h3>
-                        <p>Salsa napolitana, mozzarella, jamon y morrones.</p>
-                        <p><strong>Precio:</strong> $11000</p>
+                        <h3>Roque, Nuez y Miel</h3>
+                        <p>Salsa napolitana, roquefort, nuez y miel.</p>
+                        <p><strong>Precio:</strong> $12000</p>
+                        <div class="quantity-box">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="0" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="images/muzzarela.jpg" alt="Provolone">
+                    <div>
+                        <h3>Provolone</h3>
+                        <p>Pizza especial con queso provolone.</p>
+                        <p><strong>Precio:</strong> $12000</p>
+                        <div class="quantity-box">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" value="0" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2>Pizzas del chef</h2>
+            <div class="menu-container">
+                <div class="menu-item">
+                    <img src="images/Pera.jpg" alt="Roque y Pera">
+                    <div>
+                        <h3>Roque, Pera, Nuez y Miel</h3>
+                        <p>Salsa napolitana, roquefort, pera, nuez y miel.</p>
+                        <p><strong>Precio:</strong> $13000</p>
                         <div class="quantity-box">
                             <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
                             <input type="number" class="quantity-input" value="0" readonly>
@@ -150,7 +200,7 @@
                     <div>
                         <h3>Panceta y Champignones</h3>
                         <p>Salsa napolitana, mozzarella, panceta y champignones.</p>
-                        <p><strong>Precio:</strong> $12000</p>
+                        <p><strong>Precio:</strong> $13000</p>
                         <div class="quantity-box">
                             <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
                             <input type="number" class="quantity-input" value="0" readonly>
@@ -158,35 +208,6 @@
                         </div>
                     </div>
                 </div>
-
-                <div class="menu-item">
-                    <img src="images/Roque, pesto y Nuez.jpeg" alt="Roque y nuez">
-                    <div>
-                        <h3>Roquefort</h3>
-                        <p>Salsa napolitana, roquefort, nuez y miel.</p>
-                        <p><strong>Precio:</strong> $11000</p>
-                        <div class="quantity-box">
-                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
-                            <input type="number" class="quantity-input" value="0" readonly>
-                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="menu-item">
-                    <img src="images/Pera.jpg" alt="Roque y Pera">
-                    <div>
-                        <h3>Roquefort y Pera</h3>
-                        <p>Salsa napolitana, roquefort, pera, nuez y miel.</p>
-                        <p><strong>Precio:</strong> $12000</p>
-                        <div class="quantity-box">
-                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
-                            <input type="number" class="quantity-input" value="0" readonly>
-                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
-                        </div>
-                    </div>
-                </div>
-
             </div>
         </section>
 
@@ -308,3 +329,4 @@
 
 </body>
 </html>
+
