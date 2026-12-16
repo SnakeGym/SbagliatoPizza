@@ -57,6 +57,11 @@ function openCart() {
     let total = 0;
 
     for (const [name, { price, quantity }] of Object.entries(cart)) {
+        if (cart[name].flavors) {
+            cartItems.appendChild(promoRow(name, cart[name]));
+            total += price;
+            continue;
+        }
         const listItem = document.createElement('li');
 
         // Aquí no reemplazamos los botones "+" y "-" al llegar a 0, solo agregamos la X al lado
@@ -94,6 +99,11 @@ function closeCart() {
 }
 
 function updateCartSummary() {
+    if (chooseFlavors) {
+        const count = Object.values(cart).filter(item => item.flavors).length;
+        document.getElementById('promo-count').textContent = count ? (count === 1 ? '1 promo en tu pedido' : count + ' promos en tu pedido') : '';
+        chooseFlavors.textContent = count ? 'Agregar otra promo' : 'Elegir gustos';
+    }
     const cartTotal = document.getElementById('cart-total');
     let total = 0;
 
@@ -113,6 +123,10 @@ function sendOrderToWhatsApp() {
 
     let productList = "";
     for (const [itemName, { price, quantity }] of Object.entries(cart)) {
+        if (cart[itemName].flavors) {
+            productList += `• Promo 3 ($${price}): ${cart[itemName].flavors.join(' + ')}\n`;
+            continue;
+        }
         productList += `• ${itemName} x ${quantity} $${(price * quantity).toFixed(2)}\n`;
     }
 
@@ -171,4 +185,64 @@ function toggleAddress() {
     } else {
         addressSection.classList.add("hidden");
     }
+}
+
+// Cada promoción se guarda por separado para poder editar sus cuatro pizzas.
+const chooseFlavors = document.getElementById('choose-flavors');
+const flavorDialog = document.getElementById('flavor-dialog');
+let nextPromo = 1;
+
+function editPromo(key = null) {
+    const fields = document.getElementById('flavor-fields');
+    const flavors = ['Muzzarella', ...Array.from(
+        document.querySelectorAll('#menu .menu-container:not(:first-of-type) .menu-item h3'),
+        title => title.textContent.trim()
+    )];
+    fields.replaceChildren();
+    for (let i = 0; i < 4; i++) {
+        const label = document.createElement('label');
+        label.textContent = 'Pizza ' + (i + 1);
+        const select = document.createElement('select');
+        select.required = true;
+        select.add(new Option('Elegí un gusto', ''));
+        flavors.forEach(flavor => select.add(new Option(flavor, flavor)));
+        select.value = key ? cart[key].flavors[i] : '';
+        label.append(select);
+        fields.append(label);
+    }
+    document.getElementById('save-flavors').textContent = key ? 'Guardar cambios' : 'Agregar al pedido';
+    document.getElementById('flavor-form').onsubmit = event => {
+        event.preventDefault();
+        const selected = Array.from(fields.querySelectorAll('select'), field => field.value);
+        if (selected.length !== 4 || selected.some(value => !flavors.includes(value))) return;
+        const card = chooseFlavors.closest('.menu-item');
+        const price = Number(card.querySelector('p strong').nextSibling.nodeValue.replace(/[^0-9]/g, ''));
+        cart[key || 'promo-' + nextPromo++] = { price, quantity: 1, flavors: selected };
+        flavorDialog.close();
+        updateCartSummary();
+        if (key) openCart();
+    };
+    flavorDialog.showModal();
+}
+
+function promoRow(key, promo) {
+    const row = document.createElement('li');
+    row.className = 'promo-row';
+    const title = document.createElement('strong');
+    title.textContent = 'Promo 3 · $' + promo.price.toLocaleString('es-AR');
+    const detail = document.createElement('span');
+    detail.textContent = promo.flavors.join(' + ');
+    const edit = document.createElement('button');
+    edit.textContent = 'Editar gustos';
+    edit.onclick = () => editPromo(key);
+    const remove = document.createElement('button');
+    remove.textContent = 'Quitar';
+    remove.onclick = () => removeFromCart(key);
+    row.append(title, detail, edit, remove);
+    return row;
+}
+
+if (chooseFlavors) {
+    chooseFlavors.onclick = () => editPromo();
+    document.getElementById('cancel-flavors').onclick = () => flavorDialog.close();
 }
