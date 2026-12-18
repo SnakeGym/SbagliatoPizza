@@ -9,11 +9,12 @@ const products=[
  ['Pepperoni',12000,'tienda/peperoni.webp','Salsa napolitana, muzzarella y pepperoni.'],
  ['Champignones',12000,'tienda/champi.webp','Salsa napolitana, muzzarella y champignones salteados.'],
  ['Roque, nuez y miel',12000,'tienda/roque.webp','Salsa napolitana, roquefort, nueces y miel.'],
- ['Provolone',12000,'images/provolone.svg','Pizza especial con queso provolone.','Nueva'],
+ ['Provolone',10000,'images/provolone.svg','Pizza con queso provolone.','Nueva'],
  ['Roque, pera, nuez y miel',13000,'tienda/pera.webp','Salsa napolitana, roquefort, pera, nueces y miel.'],
  ['Panceta y champignones',13000,'tienda/panceta.webp','Salsa napolitana, muzzarella, panceta y champignones.']
 ].map(([name,price,img,desc,tag],id)=>({name,price,img,desc,tag,id}))
-const sections=[['promos','Promos de 4 pizzas',0,3],['clasicas','Pizzas clásicas',3,5],['especiales','Pizzas especiales',5,10],['chef','Pizzas del chef',10,12]]
+// El orden visual es independiente de los índices guardados en el carrito.
+const sections=[['promos','Promos de 4 pizzas',[0,1,2]],['clasicas','Pizzas clásicas',[3,4,9]],['especiales','Pizzas especiales',[5,6,7,8]],['chef','Pizzas del chef',[10,11]]]
 const flavors=['Muzzarella',...products.slice(3).map(p=>p.name)]
 const promoPrice=products[2].price
 const money=n=>'$'+n.toLocaleString('es-AR')
@@ -88,7 +89,7 @@ function card(p){
  '<div class="info"><h3>'+name+'</h3><p>'+desc+'</p><div class="row"><b class="price">'+money(price)+(i<3?'<small>'+money(price/4)+' por pizza</small>':'')+'</b>'+step(i)+'</div>'+
  (i===2?'<button id="choose" class="pill" hidden></button>':'')+'</div></article>'
 }
-$('menu').innerHTML=sections.map(([id,title,a,b])=>'<section id="'+id+'"><h2>'+title+'</h2><div class="grid">'+products.slice(a,b).map(card).join('')+'</div></section>').join('')
+$('menu').innerHTML=sections.map(([id,title,ids])=>'<section id="'+id+'"><h2>'+title+'</h2><div class="grid">'+ids.map(i=>card(products[i])).join('')+'</div></section>').join('')
 const modal=$('modal'),content=$('content')
 function show(title,html){
  $('title').textContent=title
@@ -192,7 +193,7 @@ function cart(){
   const ship=checkout.mode==='Envío'
   $('address').hidden=!ship
   form.elements.namedItem('address').required=ship
-  $('delivery').textContent=ship?'Gratis en Villa Urquiza, Belgrano, Parque Chas y Villa Ortúzar. Otras zonas a confirmar.':'Retirá en La Pampa 4836, Villa Urquiza. Coordinamos el horario.'
+  $('delivery').textContent=ship?'Envío gratis en Villa Urquiza y alrededores. Otras zonas a confirmar.':'Retirá en La Pampa 4836, Villa Urquiza. Coordinamos el horario.'
  }
  sync();form.oninput=sync;form.onchange=sync
  $('more').onclick=()=>modal.close()
